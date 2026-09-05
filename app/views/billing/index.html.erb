@@ -1,0 +1,26 @@
+<% content_for(:title) { "Pricing — Box System" } %>
+<section class="pricing wrap">
+  <h1>Simple, usage-based pricing</h1>
+  <p class="lead">Start free. Scale when you ship.</p>
+
+  <div class="price-grid">
+    <% BillingController::PLANS.each do |plan| %>
+      <div class="price-card <%= 'featured' if plan[:id] == 'pro' %>">
+        <% if plan[:id] == 'pro' %><span class="badge">Popular</span><% end %>
+        <h3><%= plan[:name] %></h3>
+        <div class="price"><%= plan[:price] %><small><%= plan[:period] %></small></div>
+        <div class="stat-label"><%= plan[:limit] %> compilations/month</div>
+        <ul>
+          <% plan[:features].each do |f| %><li><%= f %></li><% end %>
+        </ul>
+        <% if plan[:id] == current_user&.plan %>
+          <div class="current-note">Current plan</div>
+        <% elsif plan[:id] == 'free' %>
+          <%= button_to "Downgrade to Free", billing_checkout_path(plan: 'free'), method: :post, class: "btn btn-ghost", disabled: current_user.nil? %>
+        <% else %>
+          <%= button_to "Subscribe", billing_checkout_path(plan: plan[:id]), method: :post, class: "btn #{plan[:id] == 'pro' ? 'btn-accent' : ''}" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</section>

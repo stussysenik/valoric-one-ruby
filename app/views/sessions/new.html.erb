@@ -1,0 +1,17 @@
+<% content_for(:title) { "Sign in — Box System" } %>
+<div class="auth-card">
+  <h1>Sign in</h1>
+  <p class="sub">Welcome back.</p>
+  <%= form_with url: login_path do |f| %>
+    <div class="field">
+      <label>Email</label>
+      <%= f.email_field :email, required: true, autofocus: true %>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <%= f.password_field :password, required: true %>
+    </div>
+    <div class="actions"><button class="btn btn-accent" type="submit">Sign in</button></div>
+  <% end %>
+  <div class="auth-foot">No account? <a href="/signup">Create one</a></div>
+</div>

@@ -1,0 +1,31 @@
+# See https://help.github.com/articles/ignoring-files for more information.
+# Ignore all logfiles and tempfiles.
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+# Ignore pidfiles, but keep the directory.
+/tmp/pids/*
+!/tmp/pids/
+/tmp/pids/*.pid
+
+# Ignore uploaded files in development.
+/storage/*
+!/storage/.keep
+
+# Ignore master key for decrypting credentials and config.
+/config/master.key
+
+# Environment file
+.env
+
+# Database
+/db/*.sqlite3
+/db/*.sqlite3-*
+
+# Gems
+/vendor/bundle
+
+# OS files
+.DS_Store

@@ -1,0 +1,40 @@
+<% content_for(:title) { "Box System — write relationships, get HTML + CSS" } %>
+
+<section class="hero wrap">
+  <div class="toprow">
+    <div>
+      <h1>Stop writing CSS.<br>Write <span class="accent-word">relationships</span>.</h1>
+      <p class="lead">
+        Box System is a declarative relational layout compiler. Describe <em>what</em> boxes are and <em>how they relate</em> —
+        <code class="mono">sidebar -&gt; right main</code> — and the compiler derives the geometry. One API call, HTML + CSS out.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="/showcase">Try the showcase</a>
+        <a class="btn btn-ghost" href="/signup">Get an API key</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-val">3</div><div class="stat-label">primitives</div></div>
+    <div><div class="stat-val">5-8x</div><div class="stat-label">less than Tailwind</div></div>
+    <div><div class="stat-val">1</div><div class="stat-label">API endpoint</div></div>
+  </div>
+</section>
+
+<section class="primitives wrap">
+  <h2>Three primitives. That's the whole language.</h2>
+  <div class="explain-grid">
+    <div class="explain-card flow">
+      <h3>Flow &rarr;</h3>
+      <p>Sequential placement. <code>a -&gt; right b gap: 16</code> lays <b>b</b> to the right of <b>a</b> with 16px between. Direction is always explicit. Add <code>wrap</code> for grids.</p>
+    </div>
+    <div class="explain-card align">
+      <h3>Align &raquo;</h3>
+      <p>Positional placement within a parent. <code>modal &raquo; center root</code> centers the modal both axes at once. Targets: top, bottom, left, right, center, and the corners.</p>
+    </div>
+    <div class="explain-card attach">
+      <h3>Attach &rArr;</h3>
+      <p>Pin to an edge. <code>header =&gt; fill top</code> stretches the header full-width and pins it to the top. The compiler derives the flex geometry.</p>
+    </div>
+  </div>
+</section>

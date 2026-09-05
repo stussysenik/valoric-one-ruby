@@ -1,0 +1,30 @@
+<% content_for(:title) { "Sign up — Box System" } %>
+<div class="auth-card">
+  <h1>Create your account</h1>
+  <p class="sub">Get a free API key. 1,000 compilations/month, no credit card.</p>
+  <%= form_with model: @user, url: signup_path do |f| %>
+    <% if @user.errors.any? %>
+      <div class="flash alert" style="margin-bottom:16px">
+        <% @user.errors.full_messages.each do |m| %><div><%= m %></div><% end %>
+      </div>
+    <% end %>
+    <div class="field">
+      <label>Name</label>
+      <%= f.text_field :name, placeholder: "Ada Lovelace" %>
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <%= f.email_field :email, placeholder: "you@example.com", required: true %>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <%= f.password_field :password, placeholder: "8+ characters", required: true, minlength: 8 %>
+    </div>
+    <div class="field">
+      <label>Confirm password</label>
+      <%= f.password_field :password_confirmation, required: true, minlength: 8 %>
+    </div>
+    <div class="actions"><button class="btn btn-accent" type="submit">Create account</button></div>
+  <% end %>
+  <div class="auth-foot">Have an account? <a href="/login">Sign in</a></div>
+</div>

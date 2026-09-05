@@ -1,0 +1,82 @@
+<% content_for(:title) { "Dashboard — Box System" } %>
+<section class="dash wrap">
+  <div class="dash-header">
+    <h1>Dashboard</h1>
+    <a class="btn btn-ghost btn-sm" href="/showcase">Open showcase</a>
+  </div>
+
+  <div class="dash-grid">
+    <div class="card">
+      <h2>Plan</h2>
+      <p class="card-sub">Your current plan and monthly quota.</p>
+      <span class="plan-pill <%= current_user.plan %>"><%= current_user.plan %></span>
+      <% pct = current_user.limit > 0 ? (current_user.period_compilations_count * 100 / current_user.limit) : 0 %>
+      <div class="quota-bar">
+        <span class="<%= pct >= 100 ? 'over' : pct >= 80 ? 'warn' : '' %>" style="width:<%= [pct, 100].min %>%"></span>
+      </div>
+      <div class="quota-row">
+        <span><%= number_with_delimiter(current_user.period_compilations_count) %> / <%= number_with_delimiter(current_user.limit) %></span>
+        <span><%= number_with_delimiter(current_user.remaining) %> left</span>
+      </div>
+      <% if current_user.plan == 'free' %>
+        <div class="btn-row"><a class="btn btn-accent btn-sm" href="/billing">Upgrade</a></div>
+      <% else %>
+        <div class="btn-row">
+          <%= button_to "Billing portal", billing_portal_path, method: :post, class: "btn btn-ghost btn-sm" %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="card">
+      <h2>API keys</h2>
+      <p class="card-sub">Send as <code>X-API-Key</code>. Keep them secret.</p>
+      <% @api_keys.each do |key| %>
+        <div class="api-key-row">
+          <code title="<%= key.token %>"><%= key.active ? key.token : "[revoked]" %></code>
+          <span class="stat-label"><%= key.active ? "active" : "revoked" %></span>
+          <% if key.active %>
+            <%= button_to "Revoke", api_key_path(key), method: :delete, class: "btn btn-ghost btn-sm",
+                  data: { confirm: "Revoke this key?" } %>
+          <% end %>
+        </div>
+      <% end %>
+      <%= form_with model: ApiKey.new, class: "btn-row", style: "margin-top:12px" do |f| %>
+        <%= f.text_field :name, placeholder: "key name", style: "flex:1;padding:8px;border:1px solid var(--line-strong);border-radius:6px;background:var(--bg);color:var(--ink)" %>
+        <button class="btn btn-sm" type="submit">Create key</button>
+      <% end %>
+    </div>
+
+    <div class="card" style="grid-column: 1 / -1">
+      <h2>API</h2>
+      <p class="card-sub">POST box.md to <code>/api/v1/compile</code>. Usage at <code>/api/v1/usage</code>.</p>
+<pre class="mono" style="background:var(--bg-soft);padding:14px;border-radius:8px;font-size:12px;overflow:auto">curl -X POST <%= root_url %>api/v1/compile \
+  -H "X-API-Key: <%= current_user.default_api_key&.token %>" \
+  -d '{"boxmd":"box root { size: 100vw x 100vh }\nbox a { size: 1fr x auto }\nroot -> right a"}'
+
+# response: { ok, html, css, warnings, quota }
+</pre>
+    </div>
+
+    <div class="card" style="grid-column: 1 / -1">
+      <h2>Recent compilations</h2>
+      <p class="card-sub">Last 20, across all keys.</p>
+      <% if @recent.any? %>
+      <table class="recent-table">
+        <thead><tr><th>When</th><th>Kind</th><th>Status</th><th>Source</th></tr></thead>
+        <tbody>
+          <% @recent.each do |c| %>
+            <tr>
+              <td class="mono"><%= time_ago_in_words(c.created_at) %> ago</td>
+              <td><%= c.kind %></td>
+              <td><span class="<%= c.ok ? 'badge-ok' : 'badge-err' %>"><%= c.ok ? 'ok' : 'err' %></span></td>
+              <td class="mono"><%= number_with_delimiter(c.source_length) %> B</td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+      <% else %>
+        <p class="card-sub">No compilations yet. Try the showcase or fire your first API call.</p>
+      <% end %>
+    </div>
+  </div>
+</section>

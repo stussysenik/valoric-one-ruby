@@ -1,0 +1,66 @@
+<% content_for(:title) { "Showcase — Box System" } %>
+<section class="showcase">
+  <header class="sc-masthead">
+    <div class="wrap">
+      <div class="toprow">
+        <div>
+          <h1>Box System <span>/ showcase</span></h1>
+          <p class="tag">declarative relational layout &middot; box.md &rarr; HTML + CSS</p>
+          <p>
+            Stop writing CSS. Write <strong>relationships</strong> &mdash;
+            <span class="k">sidebar -&gt; right main</span> &mdash; and the compiler derives the geometry.
+            Pick an example. The <strong>graph</strong> overlays the live render at the boxes' real positions;
+            the <strong>stepper</strong> walks the compile pipeline; the <strong>assemble</strong> slider morphs
+            raw boxes into their final layout.
+          </p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button">dark &#9790;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="tabs" id="tabs"></nav>
+    <section class="info-strip" id="infoStrip"></section>
+
+    <div class="stage">
+      <div class="col">
+        <div class="panel">
+          <div class="panel-head"><span class="dot" style="background:var(--flow)"></span> box.md source</div>
+          <div class="panel-body"><div class="source-wrap" id="sourceEl"></div></div>
+        </div>
+        <div class="panel tree-panel">
+          <div class="panel-head"><span class="dot" style="background:var(--accent)"></span> IR tree</div>
+          <div class="panel-body"><div class="ir-tree" id="irTreeEl"></div></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="panel preview-panel">
+          <div class="preview-toolbar">
+            <div class="legend">
+              <div class="legend-item"><span class="swatch" style="background:var(--flow)"></span> flow &rarr;</div>
+              <div class="legend-item"><span class="swatch dashed"></span> align &raquo;</div>
+              <div class="legend-item"><span class="swatch" style="background:var(--attach)"></span> attach &rArr;</div>
+            </div>
+          </div>
+          <div class="preview-stage">
+            <div class="bx-host" id="bxHost"></div>
+            <svg class="graph-layer" id="graphLayer" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+          </div>
+          <div class="assemble">
+            <span class="assemble-label">Assemble</span>
+            <input type="range" class="assemble-slider" id="assembleSlider" min="0" max="100" value="100" />
+            <span class="assemble-readout" id="assembleReadout">compiled</span>
+            <button class="assemble-btn" id="assembleBtn" type="button">&#9654; play</button>
+          </div>
+          <div class="stepper" id="stepperEl"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<%= render(partial: 'showcase_js') %>
